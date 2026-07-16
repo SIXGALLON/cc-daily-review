@@ -1,0 +1,306 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-05-26",
+  "tips": [
+    {
+      "id": 1,
+      "category": "快捷键与交互",
+      "text": "**Ctrl+O** 可以浏览和选择历史 session 消息，快速引用之前的内容，不用重新描述。"
+    },
+    {
+      "id": 2,
+      "category": "快捷键与交互",
+      "text": "**Ctrl+R** 在输入框中反向搜索命令历史，类似 shell 的 reverse-i-search，长 prompt 不用重新打。"
+    },
+    {
+      "id": 3,
+      "category": "快捷键与交互",
+      "text": "**Esc + Esc** 快速清空当前输入框，比长按 Delete 快得多。"
+    },
+    {
+      "id": 4,
+      "category": "快捷键与交互",
+      "text": "**Shift+Enter** 在输入框中换行，配合 Markdown 代码块可以粘贴多行内容。"
+    },
+    {
+      "id": 5,
+      "category": "快捷键与交互",
+      "text": "**Ctrl+C** 两次可以中断 Claude 当前正在执行的工具调用，不用等它自己停。"
+    },
+    {
+      "id": 6,
+      "category": "快捷键与交互",
+      "text": "输入 `! command` 前缀可以让 Claude 直接在 shell 执行命令并返回结果，无需确认权限。"
+    },
+    {
+      "id": 7,
+      "category": "快捷键与交互",
+      "text": "**/resume** 或 `claude -r` 可以打开交互式 session 选择器，按关键词搜索之前的对话。"
+    },
+    {
+      "id": 8,
+      "category": "快捷键与交互",
+      "text": "`claude -c` 快速继续当前目录最近一次对话，不用翻找 session ID。"
+    },
+    {
+      "id": 9,
+      "category": "CLAUDE.md 与 Memory",
+      "text": "**CLAUDE.md 优先原则**：新项目先写 CLAUDE.md 再动手写代码。没有规范的工作空间 Claude 会乱来。"
+    },
+    {
+      "id": 10,
+      "category": "CLAUDE.md 与 Memory",
+      "text": "CLAUDE.md 支持层级：`~/.claude/CLAUDE.md`（全局）→ 项目根目录（项目级）→ 子目录（局部）。子目录的配置会叠加而不是覆盖。"
+    },
+    {
+      "id": 11,
+      "category": "CLAUDE.md 与 Memory",
+      "text": "**Memory 系统**：Claude 会自动记住你的偏好和反馈，存到 `~/.claude/projects/<project>/memory/`。说「记住 XXX」可以主动写入。"
+    },
+    {
+      "id": 12,
+      "category": "CLAUDE.md 与 Memory",
+      "text": "Memory 分 4 种类型：user（个人信息）、feedback（反馈规则）、project（项目上下文）、reference（外部资源指针）。写入时选对类型效果更好。"
+    },
+    {
+      "id": 13,
+      "category": "CLAUDE.md 与 Memory",
+      "text": "想让 Claude 不再问确认？在 CLAUDE.md 里写清楚权限边界。例如「所有 npm 命令直接执行」比每次点 Allow 更高效。用 `/permissions` 或 `settings.json` 管理。"
+    },
+    {
+      "id": 14,
+      "category": "CLAUDE.md 与 Memory",
+      "text": "**红线规则**写进 CLAUDE.md 最有效：如「删除文件前必须确认」「不要改 .env」「禁止 git push --force」。"
+    },
+    {
+      "id": 15,
+      "category": "配置与设置",
+      "text": "`claude --settings <file>` 可以加载额外的 settings.json，用于不同项目有不同的权限和 MCP 配置。"
+    },
+    {
+      "id": 16,
+      "category": "配置与设置",
+      "text": "**Hooks 系统**：settings.json 中可以配置 hooks，在特定事件（PreToolUse、PostToolUse、SessionStart 等）执行自定义脚本。例如在每次 Edit 前自动格式化。"
+    },
+    {
+      "id": 17,
+      "category": "配置与设置",
+      "text": "`claude --mcp-config <json>` 动态加载 MCP 服务器，不用改全局配置就能试用新工具。"
+    },
+    {
+      "id": 18,
+      "category": "配置与设置",
+      "text": "**Permission Mode** 有 6 种：default、auto、acceptEdits、plan、bypassPermissions、dontAsk。日常用 auto 最省心，敏感项目用 default。"
+    },
+    {
+      "id": 19,
+      "category": "配置与设置",
+      "text": "`claude --model sonnet` 可以临时切换模型。当前可用：sonnet（Sonnet 4.6）、opus（Opus 4.7）、haiku（Haiku 4.5）。"
+    },
+    {
+      "id": 20,
+      "category": "配置与设置",
+      "text": "`claude --effort max` 让 Claude 花更多 token 深思熟虑，适合复杂重构或架构设计。日常用 medium 就够。"
+    },
+    {
+      "id": 21,
+      "category": "工作流技巧",
+      "text": "**Plan Mode 先行**：大改动前先说「plan mode」或让 Claude 进入 Plan Mode。先看方案再动手，避免返工。相当于免费的设计评审。"
+    },
+    {
+      "id": 22,
+      "category": "工作流技巧",
+      "text": "**按 Ctrl+E 后再按 Enter** 可以编辑上一条已发送的消息，修正 typo 或补充上下文，不用重新输入整个 prompt。"
+    },
+    {
+      "id": 23,
+      "category": "工作流技巧",
+      "text": "**长任务用 TaskCreate 跟踪**：让 Claude 用 /tasks 或 TaskCreate 工具把复杂任务拆成子任务。有进度条，知道做到哪了。"
+    },
+    {
+      "id": 24,
+      "category": "工作流技巧",
+      "text": "**并行工具调用**：Claude 可以同时发多个独立工具调用（如同时读 3 个文件），不用等一个完成再下一个。减少等待时间。"
+    },
+    {
+      "id": 25,
+      "category": "工作流技巧",
+      "text": "**用 `claude -p` 做脚本化**：`claude -p \"解释这个函数的逻辑\"` 可以在管道中使用 Claude，输出纯文本，不进入交互模式。"
+    },
+    {
+      "id": 26,
+      "category": "工作流技巧",
+      "text": "**结构化输出**：`claude -p --json-schema '{\"type\":\"object\",...}' \"...\"` 让 Claude 返回符合 JSON Schema 的结构化数据。"
+    },
+    {
+      "id": 27,
+      "category": "工作流技巧",
+      "text": "**`claude --name`** 给 session 命名（如 `claude --name fix-login-bug`），方便之后在 /resume 列表中一眼找到。"
+    },
+    {
+      "id": 28,
+      "category": "工作流技巧",
+      "text": "**背景任务**：用 `run_in_background` 参数执行耗时任务（如 npm install），Claude 会在完成时通知你，不阻塞对话。"
+    },
+    {
+      "id": 29,
+      "category": "工作流技巧",
+      "text": "**Monitor 工具**：让 Claude 用 Monitor 监听日志文件或进程状态变化，实时通知。比手动 `tail -f` 更智能。"
+    },
+    {
+      "id": 30,
+      "category": "工作流技巧",
+      "text": "**Cron 定时任务**：让 Claude 用 CronCreate 设置定时提醒或周期性任务，如「每 30 分钟检查 CI 状态」。"
+    },
+    {
+      "id": 31,
+      "category": "工作流技巧",
+      "text": "**从 PR 开启 session**：`claude --from-pr 123` 直接加载 PR 上下文，Claude 会读取 diff 和评论，适合 code review。"
+    },
+    {
+      "id": 32,
+      "category": "Agent 与多模型",
+      "text": "**Agent 子任务**：复杂任务可以 spawn 子 agent 并行处理。如同时让一个 agent 查代码、另一个查文档。工具调用 `Agent` 即可。"
+    },
+    {
+      "id": 33,
+      "category": "Agent 与多模型",
+      "text": "**claude-code-guide agent**：内置的 Claude Code 使用指南 agent，问它「怎么配置 hook」「快捷键有哪些」比查文档快。"
+    },
+    {
+      "id": 34,
+      "category": "Agent 与多模型",
+      "text": "**Plan agent**：专做架构设计的 agent，适合在动手前画实现方案和找关键文件。"
+    },
+    {
+      "id": 35,
+      "category": "Agent 与多模型",
+      "text": "**Explore agent**：只读搜索引擎 agent，适合「这个函数在哪定义的」「哪些文件引用了 X」。设定 search breadth 控制搜索深度。"
+    },
+    {
+      "id": 36,
+      "category": "Agent 与多模型",
+      "text": "**Worktree 隔离**：`claude -w` 或说「start a worktree」会在隔离的 git worktree 中工作，不污染当前分支。实验性改动首选。"
+    },
+    {
+      "id": 37,
+      "category": "工作流技巧",
+      "text": "**Prompt 模板**：把常用 prompt 存成 Markdown 文件，用 `claude -p \"$(cat template.md)\"` 或直接在输入框粘贴。CLAUDE.md 也是某种模板。"
+    },
+    {
+      "id": 38,
+      "category": "快捷键与交互",
+      "text": "**鼠标拖拽**：在终端中可以直接用鼠标选中文件路径拖到 Claude Code 输入框，部分终端支持。"
+    },
+    {
+      "id": 39,
+      "category": "配置与设置",
+      "text": "**`--add-dir`** 让 Claude 访问项目外的目录。如 `claude --add-dir ~/other-project` 在分析当前项目时也能读外部代码库。"
+    },
+    {
+      "id": 40,
+      "category": "工作流技巧",
+      "text": "**图片分析**：Claude Code 可以读取 PNG/JPG/PDF 文件。直接把截图路径传给 Claude，让它分析 UI 问题或报错截图。"
+    },
+    {
+      "id": 41,
+      "category": "工作流技巧",
+      "text": "**/loop 循环**：`/loop 5m \"检查部署状态\"` 让 Claude 每 5 分钟自动执行一次任务。适合监控类工作。"
+    },
+    {
+      "id": 42,
+      "category": "工作流技巧",
+      "text": "**IDE 集成**：`claude --ide` 自动连接可用的 IDE（VS Code / JetBrains），Claude 可以直接读写 IDE 中打开的文件。"
+    },
+    {
+      "id": 43,
+      "category": "配置与设置",
+      "text": "**Replug 插件系统**：Claude Code supports plugins from directories or .zip files via `--plugin-dir` or `--plugin-url`，可以封装可复用的工作流。"
+    },
+    {
+      "id": 44,
+      "category": "工作流技巧",
+      "text": "**`claude doctor`**：检查 Claude Code 健康状态，包括自动更新、认证、MCP 连接。出问题了先跑这个。"
+    },
+    {
+      "id": 45,
+      "category": "工作流技巧",
+      "text": "**`claude ultrareview`**：云端多 agent 协同 code review，比本地 review 更全面。适合 PR 合并前的最终检查。"
+    },
+    {
+      "id": 46,
+      "category": "快捷键与交互",
+      "text": "**Ctrl+L** 清屏，把终端输出清空，让界面干净。适合长时间 session 积累太多输出时用。"
+    },
+    {
+      "id": 47,
+      "category": "快捷键与交互",
+      "text": "**输入 `/` 列出所有可用 slash commands/skills**，不用记名字。类似 VS Code 的命令面板。"
+    },
+    {
+      "id": 48,
+      "category": "工作流技巧",
+      "text": "**CLI 管道模式**：`echo \"修复 ESLint 报错\" | claude -p --input-format stream-json` 支持流式输入输出，适合集成到 CI/CD。"
+    },
+    {
+      "id": 49,
+      "category": "工作流技巧",
+      "text": "**批量文件操作**：直接告诉 Claude「把 src/ 下所有 `var` 改成 `const`」，它会自己找到并编辑。用在简单重构很高效。"
+    },
+    {
+      "id": 50,
+      "category": "CLAUDE.md 与 Memory",
+      "text": "**反馈即记忆**：Claude 做错了直接说「不要这样做」，它会自动存为 feedback memory。下次不会再犯。比事后写 CLAUDE.md 更直接。"
+    },
+    {
+      "id": 51,
+      "category": "工作流技巧",
+      "text": "**用 `--max-budget-usd` 控制成本**（仅 `-p` 模式）：`claude -p --max-budget-usd 5 \"...\"` 限制单次调用的 API 费用上限。"
+    },
+    {
+      "id": 52,
+      "category": "工作流技巧",
+      "text": "**Prompt 缓存**：Claude API 的 prompt caching 对超过 1024 token 的重复前缀自动生效。所以 CLAUDE.md 和 system prompt 会被缓存，不会重复计费。"
+    },
+    {
+      "id": 53,
+      "category": "快捷键与交互",
+      "text": "**Ctrl+G** 在输入框中切换「普通模式」和「vim 模式」（如果开启了 vim keybindings）。"
+    },
+    {
+      "id": 54,
+      "category": "配置与设置",
+      "text": "**`--bare` 模式**：`claude --bare` 跳过 hooks、LSP、插件同步、auto-memory、CLAUDE.md 自动发现。适合一次性快速问答，比默认模式启动快。"
+    },
+    {
+      "id": 55,
+      "category": "配置与设置",
+      "text": "**`--fork-session`**：继续旧 session 但创建新 session ID，原 session 不会被修改。相当于「另存为」。"
+    },
+    {
+      "id": 56,
+      "category": "快捷键与交互",
+      "text": "**Alt+. (Alt+句号)**：在输入框中粘贴上一条命令的最后一个参数，和 bash 的 `!$` 一样。适合引用文件路径。"
+    },
+    {
+      "id": 57,
+      "category": "工作流技巧",
+      "text": "**调试模式**：`claude -d` 开启 debug 日志，`claude -d api,hooks` 只显示特定类别的日志。排查问题比盲目重试高效。"
+    },
+    {
+      "id": 58,
+      "category": "工作流技巧",
+      "text": "**Chrome 集成**：`claude --chrome` 让 Claude 可以控制 Chrome 浏览器。适合需要网页交互的任务，如填写表单、截图验证。"
+    },
+    {
+      "id": 59,
+      "category": "配置与设置",
+      "text": "**keybindings.json**：`~/.claude/keybindings.json` 可以自定义快捷键，支持 chord 组合键。如把常用 skill 绑定到一个按键。"
+    },
+    {
+      "id": 60,
+      "category": "工作流技巧",
+      "text": "**跨 session 引用**：在不同 session 间分享上下文，用 `/resume` 查看历史，或把结论写进 CLAUDE.md/memory，新 session 会自动加载。"
+    }
+  ]
+}
